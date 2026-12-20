@@ -1,0 +1,81 @@
+BEYOND LUCK POKER    /    V12.8
+Publier avec un budget de 0 € sur une adresse web.app
+
+1. Prépare un projet Firebase gratuit
+   Ouvre https://console.firebase.google.com/ avec ton compte Google.
+   Crée un projet dédié à Beyond Luck et conserve l’offre Spark.
+   Tu peux désactiver Google Analytics. N’ajoute aucun compte de facturation.
+   Note l’identifiant du projet. Il servira aussi pour l’adresse du site.
+   Dans la vue d’ensemble, ajoute une application Web (icône </>).
+   Donne-lui un nom et enregistre-la. Le site lit sa configuration
+   automatiquement sur Firebase Hosting. Tu peux ignorer le code proposé.
+
+2. Active les comptes
+   Dans Authentication, active le fournisseur « Adresse e-mail/Mot de passe ».
+   Dans les paramètres d’Authentication, choisis une longueur minimale de
+   8 caractères et applique la règle en mode obligatoire. Le formulaire vérifie
+   aussi ce minimum. Dans Modèles, personnalise le nom de l’expéditeur si besoin.
+   Vérifie que l’adresse du site figure dans les domaines autorisés.
+
+3. Crée la base
+   Dans Firestore Database, crée la base (default), édition Standard,
+   dans une région proche de tes joueurs. Choisis le mode production.
+   Le lanceur publiera les règles privées et les index. N’active jamais
+   de règles publiques pour débloquer une erreur.
+
+4. Publie
+   Sur Mac, décompresse le ZIP et ouvre Publier.command. Il te demandera
+   l’identifiant du projet et une connexion Google. Utilise un projet dédié
+   car la publication remplace le site et les règles existants.
+   Le script utilise Node.js 24 avec npx ou pnpm. Si nécessaire, installe
+   Node.js LTS depuis https://nodejs.org/ puis relance le fichier.
+
+   Alternative dans un terminal ouvert dans le dossier extrait
+   (remplace MON-PROJET par ton identifiant) 
+
+   npx --yes firebase-tools@16.0.1 login
+   npx --yes firebase-tools@16.0.1 deploy --project MON-PROJET --only firestore:rules,firestore:indexes
+   npx --yes firebase-tools@16.0.1 deploy --project MON-PROJET --only hosting
+
+   Seul public/index.html est servi aux joueurs. Garde les autres fichiers
+   à côté du dossier public. Aucun secret de service ni serveur à louer.
+   Le HTML ouvert directement et GitHub Pages donnent accès au jeu local.
+   L’inscription en ligne utilise Firebase Hosting et sa configuration réservée.
+
+5. Essaie le site
+   Ouvre https://MON-PROJET.web.app dans ton navigateur. Dans Mon compte,
+   choisis Créer un compte. Saisis ton e-mail, ton pseudo et ton mot de passe.
+   Ouvre le lien de vérification puis reviens à l’onglet et valide.
+   Joue une main et vérifie « Progrès synchronisés » dans Mon compte.
+   Connecte-toi sur un second appareil avec la même adresse. Vérifie les
+   statistiques et essaie « Mot de passe oublié » avec ta propre boîte mail.
+   Contrôle sur deux réseaux distincts les invitations et le jeu en ligne.
+
+Tes données
+   Les anciens profils restent sur leur appareil. Pour reprendre une partie
+   enregistrée sous un autre domaine ou dans un ancien fichier HTML, exporte
+   tes données depuis l’ancienne version puis importe-les sur ton compte
+   depuis Mes données. Un import remplace les progrès du profil actif.
+   Sur le même site, une case permet de reprendre les progrès à l’inscription.
+   La connexion dure le temps de la session de l’onglet. Sur un appareil
+   partagé, déconnecte-toi. Pour éviter les conflits, joue sur un appareil
+   à la fois. Si une sauvegarde échoue, exporte avant de quitter. La taille
+   maximale d’une sauvegarde est de 950 000 octets compressés.
+   Les comptes privés synchronisent les progrès et les réglages. Les tables
+   multi restent hébergées par les joueurs en pair à pair. Aucun relais TURN
+   payant ni serveur de jeu permanent n’est fourni. Certains réseaux peuvent
+   empêcher la connexion. Les scores calculés sur l’appareil restent indicatifs.
+
+Budget
+   Garde Spark, sans facturation. L’adresse web.app est incluse. Si tu veux
+   une autre adresse, vérifie le prix TTC du renouvellement de ton domaine
+   avant de l’acheter. Ajoute-le dans Hosting et les domaines autorisés
+   d’Authentication. Les quotas gratuits peuvent entraîner une interruption
+   du service. Contrôle l’usage dans la console surtout après le lancement.
+   Avant d’ouvrir au public, complète les informations de confidentialité
+   et de contact avec tes coordonnées et tes choix de conservation.
+
+   https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
+   https://firebase.google.com/docs/hosting/usage-quotas-pricing
+   https://firebase.google.com/docs/auth/limits
+   https://firebase.google.com/docs/firestore/quotas
