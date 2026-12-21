@@ -1,86 +1,217 @@
-BEYOND LUCK POKER    /    V12.9
-Publier avec un budget de 0 € sur une adresse web.app
+BEYOND LUCK POKER  /  V13
+Mettre le jeu en ligne depuis ton Mac
 
-1. Prépare un projet Firebase gratuit
-   Ouvre https://console.firebase.google.com/ avec ton compte Google.
-   Crée un projet dédié à Beyond Luck et conserve l’offre Spark.
-   Tu peux désactiver Google Analytics. N’ajoute aucun compte de facturation.
-   Note l’identifiant du projet. Il servira aussi pour l’adresse du site.
-   Dans la vue d’ensemble, ajoute une application Web (icône </>).
-   Donne-lui un nom et enregistre-la. Le site lit sa configuration
-   automatiquement sur Firebase Hosting. Tu peux ignorer le code proposé.
+CHOISIR UNE ADRESSE
 
-2. Active les comptes
-   Dans Authentication, active le fournisseur « Adresse e-mail/Mot de passe ».
-   Dans les paramètres d’Authentication, choisis une longueur minimale de
-   8 caractères et applique la règle en mode obligatoire. Le formulaire vérifie
-   aussi ce minimum. Dans Modèles, personnalise le nom de l’expéditeur si besoin.
-   Vérifie que l’adresse du site figure dans les domaines autorisés.
+• Tu veux jouer et partager le jeu rapidement ? Suis A. Les profils et les
+  progrès restent dans le navigateur. Solo, coach, Beyond+, Elo, export,
+  installation et multi entre joueurs sont disponibles.
+• Tu veux aussi des comptes, des e-mails et la synchronisation automatique ?
+  Suis directement B. Donne à tes joueurs l’adresse https://TON-ID.web.app/
+  et garde cette adresse pour les invitations. GitHub est alors facultatif.
+• Tu veux conserver les deux adresses ? Fais A, B puis C. Le bouton ouvre
+  le site connecté. Les sauvegardes locales restent séparées.
 
-3. Crée la base
-   Dans Firestore Database, crée la base (default), édition Standard,
-   dans une région proche de tes joueurs. Choisis le mode production.
-   Le lanceur publiera les règles privées et les index. N’active jamais
-   de règles publiques pour débloquer une erreur.
+Avant de changer de site, exporte chaque profil à conserver depuis
+Réglages → Mes données → Exporter mes données. Garde ces fichiers privés.
 
-4. Publie
-   Sur Mac, décompresse le ZIP et ouvre Publier.command. Il te demandera
-   l’identifiant du projet et une connexion Google. Utilise un projet dédié
-   car la publication remplace le site et les règles existants.
-   Le script utilise Node.js 24 avec npx ou pnpm. Si nécessaire, installe
-   Node.js LTS depuis https://nodejs.org/ puis relance le fichier.
 
-   Alternative dans un terminal ouvert dans le dossier extrait
-   (remplace MON-PROJET par ton identifiant) 
+A  /  GITHUB PAGES
 
-   npx --yes firebase-tools@16.0.1 login
-   npx --yes firebase-tools@16.0.1 deploy --project MON-PROJET --only firestore:rules,firestore:indexes
-   npx --yes firebase-tools@16.0.1 deploy --project MON-PROJET --only hosting
+1. Décompresse Beyond-Luck-Poker-V13-GitHub.zip. Si tu utilises le pack
+   complet, les mêmes fichiers se trouvent dans public/.
 
-   Seul public/index.html est servi aux joueurs. Garde les autres fichiers
-   à côté du dossier public. Aucun secret de service ni serveur à louer.
-   Le HTML ouvert directement et GitHub Pages donnent accès au jeu local.
-   L’inscription en ligne utilise Firebase Hosting et sa configuration réservée.
+2. Connecte-toi à https://github.com/new et crée un dépôt nommé par exemple
+   beyond-luck-poker. Choisis Public pour GitHub Free. Le code sera visible.
+   Si tu as déjà un dépôt dédié, utilise-le pour conserver ton adresse.
 
-5. Essaie le site
-   Ouvre https://MON-PROJET.web.app dans ton navigateur. Dans Mon compte,
-   choisis Créer un compte. Saisis ton e-mail, ton pseudo et ton mot de passe.
-   Ouvre le lien de vérification puis reviens à l’onglet et valide.
-   Joue une main et vérifie « Progrès synchronisés » dans Mon compte.
-   Connecte-toi sur un second appareil avec la même adresse. Vérifie les
-   statistiques et essaie « Mot de passe oublié » avec ta propre boîte mail.
-   Contrôle sur deux réseaux distincts les invitations et le jeu en ligne.
+3. Dans le dépôt, choisis « uploading an existing file » ou Add file →
+   Upload files. Glisse le CONTENU du dossier décompressé. Garde le dossier
+   icons entier. Clique sur Commit changes dans la branche main.
 
-Installer sur téléphone
-   Android, dans Chrome : menu ⋮ puis « Installer l'application ».
-   iPhone, dans Safari : Partager puis « Sur l'écran d'accueil ».
-   L'icône est le pique doré. Le site doit être ouvert en https.
+   La racine du dépôt doit contenir
+       index.html
+       sw.js
+       manifest.webmanifest
+       connexion.json
+       icons/  avec les quatre PNG
+       .nojekyll  si visible (⌘ + Maj + . sur Mac)
 
-Tes données
-   Les anciens profils restent sur leur appareil. Pour reprendre une partie
-   enregistrée sous un autre domaine ou dans un ancien fichier HTML, exporte
-   tes données depuis l’ancienne version puis importe-les sur ton compte
-   depuis Mes données. Un import remplace les progrès du profil actif.
-   Sur le même site, une case permet de reprendre les progrès à l’inscription.
-   La connexion dure le temps de la session de l’onglet. Sur un appareil
-   partagé, déconnecte-toi. Pour éviter les conflits, joue sur un appareil
-   à la fois. Si une sauvegarde échoue, exporte avant de quitter. La taille
-   maximale d’une sauvegarde est de 950 000 octets compressés.
-   Les comptes privés synchronisent les progrès et les réglages. Les tables
-   multi restent hébergées par les joueurs en pair à pair. Aucun relais TURN
-   payant ni serveur de jeu permanent n’est fourni. Certains réseaux peuvent
-   empêcher la connexion. Les scores calculés sur l’appareil restent indicatifs.
+   Ne dépose ni le ZIP fermé ni un dossier parent. Ne publie pas les
+   sauvegardes personnelles. Aucune commande de compilation à lancer.
 
-Budget
-   Garde Spark, sans facturation. L’adresse web.app est incluse. Si tu veux
-   une autre adresse, vérifie le prix TTC du renouvellement de ton domaine
-   avant de l’acheter. Ajoute-le dans Hosting et les domaines autorisés
-   d’Authentication. Les quotas gratuits peuvent entraîner une interruption
-   du service. Contrôle l’usage dans la console surtout après le lancement.
-   Avant d’ouvrir au public, complète les informations de confidentialité
-   et de contact avec tes coordonnées et tes choix de conservation.
+4. Dans le dépôt, ouvre Settings → Pages → Build and deployment.
+   Source → Deploy from a branch. Branch → main. Dossier → / (root).
+   Clique sur Save. Attends la réussite du déploiement dans Actions.
+   Dans Pages, clique sur Visit site. Active Enforce HTTPS si disponible.
 
-   https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
-   https://firebase.google.com/docs/hosting/usage-quotas-pricing
-   https://firebase.google.com/docs/auth/limits
-   https://firebase.google.com/docs/firestore/quotas
+   Exemple d’adresse pour un dépôt de projet
+   https://TON-PSEUDO.github.io/beyond-luck-poker/
+
+5. Ouvre l’adresse sur ordinateur puis sur téléphone. Une fois le premier
+   chargement terminé, vérifie une partie rapide. Pour l’accès hors ligne,
+   laisse le navigateur finir l’installation du cache. Teste en mode avion
+   en rouvrant la même adresse. Sur iPhone, utilise le menu Partager de
+   Safari puis « Sur l’écran d’accueil ». Sur Android, utilise le menu
+   d’installation ou d’ajout à l’écran d’accueil du navigateur.
+
+GitHub Pages sert des fichiers statiques. GitHub déconseille d’y saisir
+des mots de passe. Sur github.io, la V13 conserve les profils locaux et
+n’affiche donc aucun formulaire de mot de passe. « Synchroniser » dans
+Mes données permet un transfert ponctuel entre deux appareils connectés.
+Il est distinct du compte Firebase.
+
+
+B  /  VERSION COMPLÈTE AVEC COMPTES ET E-MAILS
+
+1. Décompresse Beyond-Luck-Poker-V13.zip sur ton Mac. Conserve public/,
+   firebase.json, firestore.rules, firestore.indexes.json et Publier.command
+   ensemble. Installe Node.js 24 LTS avec l’installateur macOS de
+   https://nodejs.org/ si nécessaire. Ouvre ensuite un nouveau Terminal.
+
+2. Va sur https://console.firebase.google.com/ avec ton compte Google.
+   Crée un projet dédié. Choisis le forfait Spark sans moyen de paiement.
+   Google Analytics est facultatif. Note l’identifiant du projet dans
+   Paramètres du projet → Général. Par exemple beyond-luck-abc12.
+   Il s’agit de l’ID technique, distinct du nom affiché et du numéro.
+
+3. Dans la vue d’ensemble du projet, ajoute une application Web avec
+   l’icône </>. Nomme-la Beyond Luck Poker puis enregistre-la. Si la
+   console le propose, active Firebase Hosting. Choisis Hosting classique.
+   Garde le site par défaut du projet. Le SDK Web est déjà intégré au jeu.
+   Aucune clé à copier. La V13 lit /__/firebase/init.json sur Firebase
+   Hosting. Ne mets jamais une clé de compte de service dans le dépôt.
+
+4. Dans Authentication → Commencer → Sign-in method, active
+   « Adresse e-mail/Mot de passe » puis Enregistrer. L’option de connexion
+   par lien sans mot de passe peut rester désactivée.
+   • Settings → Password policy. Minimum 8 caractères, mode obligatoire
+     (Require), puis enregistre.
+   • Settings → Authorized domains. Vérifie TON-ID.web.app et
+     TON-ID.firebaseapp.com. Si l’un manque, ajoute le nom seul, sans
+     https ni chemin. Pas besoin d’ajouter github.io pour le bouton de C.
+   • Templates / Modèles. Vérifie « Validation de l’adresse e-mail » et
+     « Réinitialisation du mot de passe ». Indique Beyond Luck Poker
+     comme nom d’expéditeur si ce champ est proposé. Conserve les liens
+     d’action par défaut de Firebase. L’application demande les envois
+     en français ou en anglais. Aucun SMTP, Gmail ou serveur de mails à
+     configurer pour ces deux fonctions. Cela ne crée pas de messagerie
+     de contact ni de newsletter.
+
+5. Ouvre Firestore Database → Créer une base de données. Choisis Standard,
+   le nom (default) et une région proche de tes joueurs, par exemple en
+   Europe pour un public français. Vérifie la région avant validation.
+   Choisis le mode Production. Aucune collection à créer manuellement.
+   Laisse les accès fermés jusqu’à la publication des règles fournies.
+
+6. Ouvre Publier.command dans le dossier décompressé. Si le double-clic
+   ne fonctionne pas, ouvre Terminal, tape « cd » suivi d’une espace,
+   glisse le dossier Beyond-Luck-Poker-V13 dans Terminal, appuie sur Entrée,
+   puis exécute cette commande après avoir vérifié le script
+
+       zsh ./Publier.command
+
+   Saisis l’ID seul, par exemple beyond-luck-abc12. Vérifie l’adresse
+   annoncée. Le lanceur remplace le site et les règles du projet choisi.
+   Tape PUBLIER uniquement pour le bon projet dédié. Autorise le CLI
+   Firebase dans le navigateur avec le compte Google du projet.
+   Attends le message de fin. Le lanceur publie les règles et les index
+   avant le site. Il prépare ensuite public/connexion.json pour C.
+   Aucune commande firebase init à lancer dans ce dossier.
+
+   Alternative manuelle depuis le même dossier, si nécessaire.
+   Remplace TON-ID par l’identifiant du projet dans les deux commandes.
+
+       npx --yes firebase-tools@16.0.1 login
+       npx --yes firebase-tools@16.0.1 deploy --project TON-ID --only firestore:rules,firestore:indexes
+       npx --yes firebase-tools@16.0.1 deploy --project TON-ID --only hosting
+
+7. Ouvre https://TON-ID.web.app/ puis Mon compte → Créer un compte.
+   Utilise une vraie adresse que tu contrôles, un pseudo de 2 à 14 caractères
+   (lettres sans accents, chiffres, tiret et soulignement) et un mot de passe
+   unique. Coche la reprise locale uniquement si tes données sont présentes
+   sur cette adresse. Ouvre le lien de validation reçu, reviens dans l’onglet
+   d’origine et clique sur « J’ai vérifié ». Le pseudo est réservé à cette
+   étape. S’il est indisponible, choisis-en un autre.
+
+8. Joue une main, change un réglage puis attends « Progrès synchronisés ».
+   Ferme la partie avant de vérifier le même compte sur un autre appareil.
+   Déconnecte-toi et teste « Mot de passe oublié ? ». Contrôle la réception
+   réelle, le lien et la reconnexion avec le nouveau mot de passe.
+
+
+C  /  RELIER LES DEUX ADRESSES SI TU GARDES GITHUB PAGES
+
+Après une publication réussie avec le lanceur, remplace uniquement
+connexion.json à la racine du dépôt GitHub par public/connexion.json
+préparé sur ton Mac, puis valide le commit. Si tu as publié manuellement,
+édite ce fichier sur GitHub avec le crayon et mets par exemple
+
+    {"projectId":"beyond-luck-abc12"}
+
+Remplace l’exemple par ton véritable ID. Vérifie-le avant publication.
+Après le déploiement, recharge la page github.io. Mon compte propose
+« Ouvrir la version avec compte et synchronisation ». Vérifie que le lien
+mène à ton adresse web.app. Le fichier livré contient un ID vide par défaut.
+À chaque mise à jour, conserve ton ID. Ce raccordement concerne github.io.
+
+Le passage vers web.app ouvre le jeu sur une autre adresse. Pour reprendre
+un profil existant, exporte-le depuis l’ancienne adresse. Connecte-toi à
+web.app puis ouvre Réglages → Mes données → Importer. L’import remplace
+les progrès actifs. Exporte d’abord toute progression à conserver.
+Les tables publiques sont séparées par adresse et par chemin. Pour jouer
+ensemble, partage la même URL ou le lien d’invitation exact.
+
+
+SI QUELQUE CHOSE BLOQUE
+
+• 404 sur GitHub. Vérifie main, / (root), le nom index.html en minuscules,
+  la présence du dossier icons/ et le dernier déploiement dans Actions.
+• Ancienne version. Vérifie que l’onglet indique V13. Recharge en ligne.
+  Si besoin, ferme les onglets du jeu et rouvre l’URL. Exporte tes données
+  avant toute suppression de données du navigateur.
+• Compte absent. Ouvre web.app en ligne. Sur cette adresse, vérifie que
+  /__/firebase/init.json renvoie une configuration avec projectId, appId
+  et apiKey. Si elle manque, vérifie l’application Web et le projet ciblé.
+• E-mail absent. Vérifie les indésirables, l’adresse saisie, le fournisseur
+  activé et les quotas. Attends au moins 45 secondes avant un nouvel envoi.
+  Pour la récupération, le message reste volontairement générique.
+• Accès refusé. Vérifie l’adresse validée, la base (default), le projet et
+  la publication des règles. Ne rends jamais la base publique. Exporte les
+  progrès non synchronisés avant de recharger si deux sessions se croisent.
+• Multi bloqué. Vérifie que l’hôte reste connecté et que les deux joueurs
+  utilisent le même site. Essaie le lien exact sur deux réseaux différents.
+  PeerJS et WebRTC dépendent du réseau. Aucun serveur de jeu dédié fourni.
+
+AVANT DIFFUSION
+
+Teste Safari iPhone et Chrome Android sur de vrais appareils, l’installation,
+les e-mails, la récupération, la synchronisation et la reconnexion en multi
+sur Wi-Fi et réseau mobile. Publie tes coordonnées et tes informations de
+confidentialité, notamment les données traitées, leur durée de conservation
+et les modalités de suppression. Les coordonnées de l’éditeur restent à fournir.
+
+Surveille les quotas dans la console. Au moment de la vérification, Firebase
+indique pour Spark 1 000 e-mails de validation et 150 de réinitialisation
+par jour, sous réserve de changements et de protections anti-abus. Il existe
+aussi des quotas Hosting et Firestore. Un dépassement peut interrompre le
+service. Le domaine web.app suffit. Aucun domaine payant à acheter.
+
+DOCUMENTATION OFFICIELLE
+
+Publication et limites de GitHub Pages
+https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+
+Configuration Web, Hosting et base de données
+https://firebase.google.com/docs/web/setup
+https://firebase.google.com/docs/hosting/quickstart
+https://firebase.google.com/docs/hosting/reserved-urls
+https://firebase.google.com/docs/firestore/quickstart
+
+Comptes, e-mails et quotas
+https://firebase.google.com/docs/auth/web/password-auth
+https://firebase.google.com/docs/auth/web/manage-users
+https://firebase.google.com/docs/auth/limits
+https://firebase.google.com/docs/hosting/usage-quotas-pricing
+https://firebase.google.com/docs/firestore/quotas

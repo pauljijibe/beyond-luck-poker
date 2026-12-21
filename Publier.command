@@ -26,3 +26,6 @@ read "ok?Confirme que le projet est dédié à ce site et en offre Spark en tapa
 "${cli[@]}" deploy --project "$project" --only hosting
 echo "Ouvre https://$project.web.app et teste un premier compte."
 
+# Seul l'identifiant public est nécessaire pour proposer la version connectée sur GitHub Pages.
+printf '{"projectId":"%s"}\n' "$project" > public/connexion.json
+echo "Si tu utilises GitHub Pages, remplace connexion.json à la racine du dépôt par le fichier public/connexion.json qui vient d’être préparé."
