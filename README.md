@@ -5,7 +5,9 @@ Un coach explique la qualité de chaque décision, indépendamment du résultat 
 
 **Jouer :** https://pauljijibe.github.io/beyond-luck-poker/
 
-Version : V12.8
+**Installer sur téléphone :** Android, dans Chrome, menu ⋮ puis « Installer l'application ». iPhone, dans Safari, Partager puis « Sur l'écran d'accueil ».
+
+Version : V12.9
 
 ## Contenu
 

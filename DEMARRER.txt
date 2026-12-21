@@ -1,4 +1,4 @@
-BEYOND LUCK POKER    /    V12.8
+BEYOND LUCK POKER    /    V12.9
 Publier avec un budget de 0 € sur une adresse web.app
 
 1. Prépare un projet Firebase gratuit
@@ -50,6 +50,11 @@ Publier avec un budget de 0 € sur une adresse web.app
    Connecte-toi sur un second appareil avec la même adresse. Vérifie les
    statistiques et essaie « Mot de passe oublié » avec ta propre boîte mail.
    Contrôle sur deux réseaux distincts les invitations et le jeu en ligne.
+
+Installer sur téléphone
+   Android, dans Chrome : menu ⋮ puis « Installer l'application ».
+   iPhone, dans Safari : Partager puis « Sur l'écran d'accueil ».
+   L'icône est le pique doré. Le site doit être ouvert en https.
 
 Tes données
    Les anciens profils restent sur leur appareil. Pour reprendre une partie
