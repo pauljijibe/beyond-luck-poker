@@ -1,7 +1,7 @@
-// Beyond Luck Poker V13.1. Le périmètre de chaque dépôt a son propre cache.
+// Beyond Luck Poker V13.2. Le périmètre de chaque dépôt a son propre cache.
 const root = self.registration.scope;
 const prefix = 'beyond-luck:' + encodeURIComponent(root) + ':';
-const name13 = prefix + 'v13.1';
+const name13 = prefix + 'v13.2';
 const assets = ['manifest.webmanifest','icons/icon-192.png','icons/icon-512.png',
   'icons/apple-touch-icon.png','icons/maskable-512.png'].map(path => new URL(path,root).href);
 const home = new URL('index.html',root).href;
