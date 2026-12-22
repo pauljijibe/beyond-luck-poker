@@ -1,4 +1,4 @@
-BEYOND LUCK POKER  /  V13
+BEYOND LUCK POKER  /  V13.1
 Mettre le jeu en ligne depuis ton Mac
 
 CHOISIR UNE ADRESSE
@@ -18,7 +18,7 @@ Réglages → Mes données → Exporter mes données. Garde ces fichiers privés
 
 A  /  GITHUB PAGES
 
-1. Décompresse Beyond-Luck-Poker-V13-GitHub.zip. Si tu utilises le pack
+1. Décompresse Beyond-Luck-Poker-V13.1-GitHub.zip. Si tu utilises le pack
    complet, les mêmes fichiers se trouvent dans public/.
 
 2. Connecte-toi à https://github.com/new et crée un dépôt nommé par exemple
@@ -56,7 +56,7 @@ A  /  GITHUB PAGES
    d’installation ou d’ajout à l’écran d’accueil du navigateur.
 
 GitHub Pages sert des fichiers statiques. GitHub déconseille d’y saisir
-des mots de passe. Sur github.io, la V13 conserve les profils locaux et
+des mots de passe. Sur github.io, la V13.1 conserve les profils locaux et
 n’affiche donc aucun formulaire de mot de passe. « Synchroniser » dans
 Mes données permet un transfert ponctuel entre deux appareils connectés.
 Il est distinct du compte Firebase.
@@ -79,7 +79,7 @@ B  /  VERSION COMPLÈTE AVEC COMPTES ET E-MAILS
    l’icône </>. Nomme-la Beyond Luck Poker puis enregistre-la. Si la
    console le propose, active Firebase Hosting. Choisis Hosting classique.
    Garde le site par défaut du projet. Le SDK Web est déjà intégré au jeu.
-   Aucune clé à copier. La V13 lit /__/firebase/init.json sur Firebase
+   Aucune clé à copier. La V13.1 lit /__/firebase/init.json sur Firebase
    Hosting. Ne mets jamais une clé de compte de service dans le dépôt.
 
 4. Dans Authentication → Commencer → Sign-in method, active
@@ -106,7 +106,7 @@ B  /  VERSION COMPLÈTE AVEC COMPTES ET E-MAILS
 
 6. Ouvre Publier.command dans le dossier décompressé. Si le double-clic
    ne fonctionne pas, ouvre Terminal, tape « cd » suivi d’une espace,
-   glisse le dossier Beyond-Luck-Poker-V13 dans Terminal, appuie sur Entrée,
+   glisse le dossier Beyond-Luck-Poker-V13.1 dans Terminal, appuie sur Entrée,
    puis exécute cette commande après avoir vérifié le script
 
        zsh ./Publier.command
