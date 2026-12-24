@@ -1,10 +1,12 @@
-// Beyond Luck Poker V13.2. Le périmètre de chaque dépôt a son propre cache.
+// Beyond Luck Poker V13.4. Le périmètre de chaque dépôt a son propre cache.
 const root = self.registration.scope;
 const prefix = 'beyond-luck:' + encodeURIComponent(root) + ':';
-const name13 = prefix + 'v13.2';
+const name13 = prefix + 'v13.4';
 const assets = ['manifest.webmanifest','icons/icon-192.png','icons/icon-512.png',
   'icons/apple-touch-icon.png','icons/maskable-512.png'].map(path => new URL(path,root).href);
 const home = new URL('index.html',root).href;
+// Réseau lent : passé ce délai, la copie gardée sur l'appareil s'ouvre. La nouvelle version arrive ensuite en arrière-plan.
+const PATIENCE = 2500;
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -32,20 +34,26 @@ self.addEventListener('fetch', event => {
   const nav=request.mode==='navigate' && (url.href===root || url.href===home);
   if (!nav && !assets.includes(url.href)) return;
   const key=nav?home:url.href;
-  let write;
-  const response=(async()=>{
-    try {
-      const res=await fetch(request,{cache:'no-cache'});
-      if (res.status>=500) throw Error('server');
-      if (res.ok && !res.redirected && (!nav || res.headers.get('content-type')?.includes('text/html'))) {
-        const copy=res.clone();
-        write=caches.open(name13).then(c=>c.put(key,copy)).catch(()=>{});
-      }
-      return res;
-    } catch {
-      return (await caches.match(key,{cacheName:name13})) || Response.error();
+  const saved=()=>caches.match(key,{cacheName:name13});
+  // Le réseau est toujours interrogé. Sa réponse, même tardive, met la copie à jour.
+  const network=(async()=>{
+    const res=await fetch(request,{cache:'no-cache'});
+    if (res.status>=500) throw Error('server');
+    if (res.ok && !res.redirected && (!nav || res.headers.get('content-type')?.includes('text/html'))) {
+      const copy=res.clone();
+      const write=caches.open(name13).then(c=>c.put(key,copy)).catch(()=>{});
+      event.waitUntil(write);
     }
+    // Une page qui arrive au compte-gouttes ne compte pas comme arrivée : on attend qu'elle soit complète.
+    if (nav && res.ok) { const body=await res.arrayBuffer(), headers=new Headers(res.headers); headers.delete('content-encoding'); headers.delete('content-length'); return new Response(body,{status:res.status,statusText:res.statusText,headers}); }
+    return res;
   })();
-  event.respondWith(response);
-  event.waitUntil(response.then(()=>write));
+  event.waitUntil(network.catch(()=>{}));
+  event.respondWith((async()=>{
+    let timer;
+    const late=new Promise(resolve=>{timer=setTimeout(async()=>{const copy=await saved();if(copy)resolve(copy)},PATIENCE)});
+    try { return await Promise.race([network,late]); }
+    catch { return (await saved()) || Response.error(); }
+    finally { clearTimeout(timer); }
+  })());
 });
