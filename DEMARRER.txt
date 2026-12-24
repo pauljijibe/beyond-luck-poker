@@ -1,4 +1,4 @@
-BEYOND LUCK POKER  /  V13.4
+BEYOND LUCK POKER  /  V13.5
 Mettre le jeu en ligne depuis ton Mac
 
 CHOISIR UNE ADRESSE
@@ -18,7 +18,7 @@ Réglages → Mes données → Exporter mes données. Garde ces fichiers privés
 
 A  /  GITHUB PAGES
 
-1. Décompresse Beyond-Luck-Poker-V13.4-GitHub.zip. Si tu utilises le pack
+1. Décompresse Beyond-Luck-Poker-V13.5-GitHub.zip. Si tu utilises le pack
    complet, les mêmes fichiers se trouvent dans public/.
 
 2. Connecte-toi à https://github.com/new et crée un dépôt nommé par exemple
@@ -56,7 +56,7 @@ A  /  GITHUB PAGES
    d’installation ou d’ajout à l’écran d’accueil du navigateur.
 
 GitHub Pages sert des fichiers statiques. GitHub déconseille d’y saisir
-des mots de passe. Sur github.io, la V13.4 conserve les profils locaux et
+des mots de passe. Sur github.io, la V13.5 conserve les profils locaux et
 n’affiche donc aucun formulaire de mot de passe. « Synchroniser » dans
 Mes données permet un transfert ponctuel entre deux appareils connectés.
 Il est distinct du compte Firebase.
@@ -64,7 +64,7 @@ Il est distinct du compte Firebase.
 
 B  /  VERSION COMPLÈTE AVEC COMPTES ET E-MAILS
 
-1. Décompresse Beyond-Luck-Poker-V13.4.zip sur ton Mac. Conserve public/,
+1. Décompresse Beyond-Luck-Poker-V13.5.zip sur ton Mac. Conserve public/,
    firebase.json, firestore.rules, firestore.indexes.json et Publier.command
    ensemble. Installe Node.js 24 LTS avec l’installateur macOS de
    https://nodejs.org/ si nécessaire. Ouvre ensuite un nouveau Terminal.
@@ -79,7 +79,7 @@ B  /  VERSION COMPLÈTE AVEC COMPTES ET E-MAILS
    l’icône </>. Nomme-la Beyond Luck Poker puis enregistre-la. Si la
    console le propose, active Firebase Hosting. Choisis Hosting classique.
    Garde le site par défaut du projet. Le SDK Web est déjà intégré au jeu.
-   Aucune clé à copier. La V13.4 lit /__/firebase/init.json sur Firebase
+   Aucune clé à copier. La V13.5 lit /__/firebase/init.json sur Firebase
    Hosting. Ne mets jamais une clé de compte de service dans le dépôt.
 
 4. Dans Authentication → Commencer → Sign-in method, active
@@ -106,7 +106,7 @@ B  /  VERSION COMPLÈTE AVEC COMPTES ET E-MAILS
 
 6. Ouvre Publier.command dans le dossier décompressé. Si le double-clic
    ne fonctionne pas, ouvre Terminal, tape « cd » suivi d’une espace,
-   glisse le dossier Beyond-Luck-Poker-V13.4 dans Terminal, appuie sur Entrée,
+   glisse le dossier Beyond-Luck-Poker-V13.5 dans Terminal, appuie sur Entrée,
    puis exécute cette commande après avoir vérifié le script
 
        zsh ./Publier.command
@@ -167,7 +167,7 @@ SI QUELQUE CHOSE BLOQUE
 
 • 404 sur GitHub. Vérifie main, / (root), le nom index.html en minuscules,
   la présence du dossier icons/ et le dernier déploiement dans Actions.
-• Ancienne version. Vérifie que l’onglet indique V13.4. Recharge en ligne.
+• Ancienne version. Vérifie que l’onglet indique V13.5. Recharge en ligne.
   Si besoin, ferme les onglets du jeu et rouvre l’URL. Exporte tes données
   avant toute suppression de données du navigateur.
 • Compte absent. Ouvre web.app en ligne. Sur cette adresse, vérifie que
