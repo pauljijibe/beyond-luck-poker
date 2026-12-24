@@ -7,7 +7,7 @@ Un coach explique la qualité de chaque décision, indépendamment du résultat 
 
 **Installer sur téléphone :** Android, dans Chrome, menu ⋮ puis « Installer l'application ». iPhone, dans Safari, Partager puis « Sur l'écran d'accueil ».
 
-Version V13.5
+Version V13.6
 
 ## Contenu
 

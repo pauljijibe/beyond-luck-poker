@@ -1,4 +1,4 @@
-BEYOND LUCK POKER  /  V13.5
+BEYOND LUCK POKER  /  V13.6
 Mettre le jeu en ligne depuis ton Mac
 
 CHOISIR UNE ADRESSE
@@ -18,7 +18,7 @@ Réglages → Mes données → Exporter mes données. Garde ces fichiers privés
 
 A  /  GITHUB PAGES
 
-1. Décompresse Beyond-Luck-Poker-V13.5-GitHub.zip. Si tu utilises le pack
+1. Décompresse Beyond-Luck-Poker-V13.6-GitHub.zip. Si tu utilises le pack
    complet, les mêmes fichiers se trouvent dans public/.
 
 2. Connecte-toi à https://github.com/new et crée un dépôt nommé par exemple
@@ -56,7 +56,7 @@ A  /  GITHUB PAGES
    d’installation ou d’ajout à l’écran d’accueil du navigateur.
 
 GitHub Pages sert des fichiers statiques. GitHub déconseille d’y saisir
-des mots de passe. Sur github.io, la V13.5 conserve les profils locaux et
+des mots de passe. Sur github.io, la V13.6 conserve les profils locaux et
 n’affiche donc aucun formulaire de mot de passe. « Synchroniser » dans
 Mes données permet un transfert ponctuel entre deux appareils connectés.
 Il est distinct du compte Firebase.
@@ -64,7 +64,7 @@ Il est distinct du compte Firebase.
 
 B  /  VERSION COMPLÈTE AVEC COMPTES ET E-MAILS
 
-1. Décompresse Beyond-Luck-Poker-V13.5.zip sur ton Mac. Conserve public/,
+1. Décompresse Beyond-Luck-Poker-V13.6.zip sur ton Mac. Conserve public/,
    firebase.json, firestore.rules, firestore.indexes.json et Publier.command
    ensemble. Installe Node.js 24 LTS avec l’installateur macOS de
    https://nodejs.org/ si nécessaire. Ouvre ensuite un nouveau Terminal.
@@ -79,7 +79,7 @@ B  /  VERSION COMPLÈTE AVEC COMPTES ET E-MAILS
    l’icône </>. Nomme-la Beyond Luck Poker puis enregistre-la. Si la
    console le propose, active Firebase Hosting. Choisis Hosting classique.
    Garde le site par défaut du projet. Le SDK Web est déjà intégré au jeu.
-   Aucune clé à copier. La V13.5 lit /__/firebase/init.json sur Firebase
+   Aucune clé à copier. La V13.6 lit /__/firebase/init.json sur Firebase
    Hosting. Ne mets jamais une clé de compte de service dans le dépôt.
 
 4. Dans Authentication → Commencer → Sign-in method, active
@@ -106,7 +106,7 @@ B  /  VERSION COMPLÈTE AVEC COMPTES ET E-MAILS
 
 6. Ouvre Publier.command dans le dossier décompressé. Si le double-clic
    ne fonctionne pas, ouvre Terminal, tape « cd » suivi d’une espace,
-   glisse le dossier Beyond-Luck-Poker-V13.5 dans Terminal, appuie sur Entrée,
+   glisse le dossier Beyond-Luck-Poker-V13.6 dans Terminal, appuie sur Entrée,
    puis exécute cette commande après avoir vérifié le script
 
        zsh ./Publier.command
@@ -129,10 +129,11 @@ B  /  VERSION COMPLÈTE AVEC COMPTES ET E-MAILS
 7. Ouvre https://TON-ID.web.app/ puis Mon compte → Créer un compte.
    Utilise une vraie adresse que tu contrôles, un pseudo de 2 à 14 caractères
    (lettres sans accents, chiffres, tiret et soulignement) et un mot de passe
-   unique. Coche la reprise locale uniquement si tes données sont présentes
-   sur cette adresse. Ouvre le lien de validation reçu, reviens dans l’onglet
-   d’origine et clique sur « J’ai vérifié ». Le pseudo est réservé à cette
-   étape. S’il est indisponible, choisis-en un autre.
+   unique. « Reprendre mes progrès sur cet appareil » est coché d’office.
+   Décoche-le pour repartir de zéro. Ouvre le lien de validation reçu puis
+   reviens dans l’onglet d’origine. La validation est détectée toute seule en
+   quelques secondes. Sinon, clique sur « J’ai vérifié ». Le pseudo est réservé
+   à cette étape. S’il est indisponible, choisis-en un autre.
 
 8. Joue une main, change un réglage puis attends « Progrès synchronisés ».
    Ferme la partie avant de vérifier le même compte sur un autre appareil.
@@ -167,7 +168,7 @@ SI QUELQUE CHOSE BLOQUE
 
 • 404 sur GitHub. Vérifie main, / (root), le nom index.html en minuscules,
   la présence du dossier icons/ et le dernier déploiement dans Actions.
-• Ancienne version. Vérifie que l’onglet indique V13.5. Recharge en ligne.
+• Ancienne version. Vérifie que l’onglet indique V13.6. Recharge en ligne.
   Si besoin, ferme les onglets du jeu et rouvre l’URL. Exporte tes données
   avant toute suppression de données du navigateur.
 • Compte absent. Ouvre web.app en ligne. Sur cette adresse, vérifie que
@@ -182,6 +183,16 @@ SI QUELQUE CHOSE BLOQUE
 • Multi bloqué. Vérifie que l’hôte reste connecté et que les deux joueurs
   utilisent le même site. Essaie le lien exact sur deux réseaux différents.
   PeerJS et WebRTC dépendent du réseau. Aucun serveur de jeu dédié fourni.
+  Les relais gratuits de PeerJS n’existent plus. En 4G ou 5G et sur certains
+  réseaux d’entreprise, la liaison directe peut échouer. Pour ces cas, crée
+  un compte chez un fournisseur de relais TURN qui a une offre gratuite, puis
+  remplace tout le contenu de public/connexion.json par ce modèle, avec tes
+  valeurs. Garde bien toutes les virgules et tous les guillemets.
+
+    {"projectId": "TON-ID", "turn": {"urls": ["turn:ADRESSE:3478"], "username": "NOM", "credential": "CODE"}}
+
+  Relance ensuite Publier.command, ou remplace connexion.json sur GitHub.
+  Ces informations sont visibles par tous. N’y mets jamais ton mot de passe.
 
 AVANT DIFFUSION
 
